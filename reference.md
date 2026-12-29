@@ -1017,6 +1017,48 @@ stripe.terminal.configurations.update(configuration_id);
 stripe.terminal.connectionTokens.create();
 ```
 
+## stripe.terminal.deployPlans
+
+```cfc
+stripe.terminal.deployPlans.activate(deploy_plan_id);
+stripe.terminal.deployPlans.advance(deploy_plan_id);
+stripe.terminal.deployPlans.create();
+stripe.terminal.deployPlans.list();
+stripe.terminal.deployPlans.pause(deploy_plan_id);
+stripe.terminal.deployPlans.retrieve(deploy_plan_id);
+```
+
+## stripe.terminal.deviceAssetVersions
+
+```cfc
+stripe.terminal.deviceAssetVersions.archive(device_asset_version_id);
+stripe.terminal.deviceAssetVersions.create();
+stripe.terminal.deviceAssetVersions.list();
+stripe.terminal.deviceAssetVersions.retrieve(device_asset_version_id);
+stripe.terminal.deviceAssetVersions.unarchive(device_asset_version_id);
+stripe.terminal.deviceAssetVersions.update(device_asset_version_id);
+```
+
+## stripe.terminal.deviceAssets
+
+```cfc
+stripe.terminal.deviceAssets.archive(device_asset_id);
+stripe.terminal.deviceAssets.create();
+stripe.terminal.deviceAssets.list();
+stripe.terminal.deviceAssets.retrieve(device_asset_id);
+stripe.terminal.deviceAssets.unarchive(device_asset_id);
+```
+
+## stripe.terminal.deviceDeployGroups
+
+```cfc
+stripe.terminal.deviceDeployGroups.create();
+stripe.terminal.deviceDeployGroups.delete(device_deploy_group_id);
+stripe.terminal.deviceDeployGroups.list();
+stripe.terminal.deviceDeployGroups.retrieve(device_deploy_group_id);
+stripe.terminal.deviceDeployGroups.update(device_deploy_group_id);
+```
+
 ## stripe.terminal.locations
 
 ```cfc

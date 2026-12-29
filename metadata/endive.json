@@ -204,6 +204,11 @@
         "updated": "datetime"
     },
     "billing_portal.session": {
+        "after_expiration": {
+            "customer_login": {
+                "expires_at": "datetime"
+            }
+        },
         "created": "datetime"
     },
     "capability": {
@@ -234,6 +239,15 @@
                 "capture_before": "datetime",
                 "overcapture": {
                     "maximum_amount_capturable": "currency"
+                },
+                "wallet": {
+                    "link": {
+                        "funding_sources": {
+                            "card": {
+                                "amount_authorized": "currency"
+                            }
+                        }
+                    }
                 }
             },
             "card_present": {
@@ -241,6 +255,13 @@
                 "capture_before": "datetime",
                 "offline": {
                     "stored_at": "datetime"
+                }
+            },
+            "link": {
+                "funding_sources": {
+                    "card": {
+                        "amount_authorized": "currency"
+                    }
                 }
             }
         },
@@ -648,7 +669,9 @@
             "started_at": "datetime"
         },
         "shipping": {
-            "eta": "datetime"
+            "delivered_at": "datetime",
+            "eta": "datetime",
+            "shipped_at": "datetime"
         },
         "spending_controls": {
             "spending_limits": {
@@ -868,6 +891,56 @@
             },
             "verify_with_microdeposits": {
                 "arrival_date": "datetime"
+            }
+        },
+        "payment_details": {
+            "car_rental_data": {
+                "drop_off": {
+                    "time": "datetime"
+                },
+                "insurances": {
+                    "amount": "currency"
+                },
+                "pickup": {
+                    "time": "datetime"
+                },
+                "total": {
+                    "amount": "currency",
+                    "extra_charges": {
+                        "amount": "currency"
+                    },
+                    "tax": {
+                        "tax_items": {
+                            "amount": "currency"
+                        }
+                    }
+                }
+            },
+            "lodging_data": {
+                "accommodation": {
+                    "daily_rate_amount": "currency"
+                },
+                "checkin_at": "datetime",
+                "checkout_at": "datetime",
+                "host": {
+                    "registered_at": "datetime"
+                },
+                "insurances": {
+                    "amount": "currency"
+                },
+                "total": {
+                    "amount": "currency",
+                    "cash_advances": "currency",
+                    "extra_charges": {
+                        "amount": "currency"
+                    },
+                    "prepaid_amount": "currency",
+                    "tax": {
+                        "tax_items": {
+                            "amount": "currency"
+                        }
+                    }
+                }
             }
         },
         "payment_method_options": {
@@ -1120,6 +1193,12 @@
             "amount": "currency"
         },
         "signals": {
+            "bot": {
+                "evaluated_at": "datetime"
+            },
+            "card_testing": {
+                "evaluated_at": "datetime"
+            },
             "early_fraud_warning": {
                 "evaluated_at": "datetime"
             },
@@ -1178,6 +1257,7 @@
         }
     },
     "reserve.plan": {
+        "collection_threshold": "currency",
         "created": "datetime",
         "disabled_at": "datetime",
         "fixed_release": {
@@ -1306,6 +1386,13 @@
         },
         "cancel_at": "datetime",
         "canceled_at": "datetime",
+        "collection_details": {
+            "requires_attention": {
+                "failed_invoice_finalization": {
+                    "failed_at": "datetime"
+                }
+            }
+        },
         "created": "datetime",
         "ended_at": "datetime",
         "next_pending_invoice_item_invoice": "datetime",
@@ -1565,6 +1652,31 @@
             }
         }
     },
+    "terminal.deploy_plan": {
+        "activated_rollout_stages": {
+            "completed_at": "datetime",
+            "started_at": "datetime"
+        },
+        "created": "datetime",
+        "current_rollout_stage": {
+            "completed_at": "datetime",
+            "started_at": "datetime"
+        },
+        "mandatory_update_configuration": {
+            "deferred": {
+                "mandatory_at": "datetime"
+            }
+        }
+    },
+    "terminal.device_asset": {
+        "created": "datetime"
+    },
+    "terminal.device_asset_version": {
+        "created": "datetime"
+    },
+    "terminal.device_deploy_group": {
+        "created": "datetime"
+    },
     "terminal.reader": {
         "action": {
             "collect_payment_method": {
@@ -1599,6 +1711,7 @@
                 }
             }
         },
+        "last_reported_at": "datetime",
         "last_seen_at": "datetime"
     },
     "test_helpers.test_clock": {

@@ -107,6 +107,32 @@ component extends=testbox.system.BaseSpec {
         } );
 
         describe( 'An API call with convertToCents enabled', function() {
+            it( 'converts car rental amounts but not the distance travelled', function() {
+                var centsStripe = new stripe( 'fake_key', {
+                    apiVersion: '2026-12-16.endive',
+                    convertToCents: true,
+                    resources: [ 'paymentIntents' ]
+                } );
+                var centsHttpService = getProperty( centsStripe, 'httpService' );
+                prepareMock( centsHttpService );
+                centsHttpService.$( 'exec', {
+                    responseHeader: { 'Content-Type': 'application/json', 'Request-Id': '' },
+                    statuscode: '200 OK',
+                    filecontent: '{}'
+                } );
+
+                centsStripe.paymentIntents.update( 'pi_123', {
+                    payment_details: { car_rental_data: [ { distance: { amount: 120 }, total: { amount: 50 } } ] }
+                } );
+                var body = urlDecode( centsHttpService.$callLog().exec[ 1 ][ 1 ].body );
+                expect( listToArray( body, '&' ) ).toInclude(
+                    'payment_details[car_rental_data][0][distance][amount]=120'
+                );
+                expect( listToArray( body, '&' ) ).toInclude(
+                    'payment_details[car_rental_data][0][total][amount]=5000'
+                );
+            } );
+
             for ( var version in [ 'endive', 'dahlia', 'clover', 'basil', 'acacia', 'legacy' ] ) {
                 it(
                     title = 'does not convert quantities or usage thresholds (#version#)',

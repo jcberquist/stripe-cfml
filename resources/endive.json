@@ -155,10 +155,19 @@
                         "payouts_list": {
                             "enabled": "boolean"
                         },
+                        "reporting_chart": {
+                            "enabled": "boolean"
+                        },
                         "tax_registrations": {
                             "enabled": "boolean"
                         },
                         "tax_settings": {
+                            "enabled": "boolean"
+                        },
+                        "terminal_hardware_orders": {
+                            "enabled": "boolean"
+                        },
+                        "terminal_hardware_shop": {
                             "enabled": "boolean"
                         }
                     }
@@ -385,6 +394,12 @@
                             "requested": "boolean"
                         },
                         "us_bank_transfer_payments": {
+                            "requested": "boolean"
+                        },
+                        "vipps_payments": {
+                            "requested": "boolean"
+                        },
+                        "wero_payments": {
                             "requested": "boolean"
                         },
                         "zip_payments": {
@@ -742,6 +757,12 @@
                             "requested": "boolean"
                         },
                         "us_bank_transfer_payments": {
+                            "requested": "boolean"
+                        },
+                        "vipps_payments": {
+                            "requested": "boolean"
+                        },
+                        "wero_payments": {
                             "requested": "boolean"
                         },
                         "zip_payments": {
@@ -1124,6 +1145,9 @@
             "create": {
                 "arguments": {
                     "features": {
+                        "browser_binding": {
+                            "enabled": "boolean"
+                        },
                         "customer_update": {
                             "enabled": "boolean"
                         },
@@ -1137,6 +1161,9 @@
                             "cancellation_reason": {
                                 "enabled": "boolean"
                             },
+                            "enabled": "boolean"
+                        },
+                        "subscription_pause": {
                             "enabled": "boolean"
                         },
                         "subscription_update": {
@@ -1169,6 +1196,9 @@
                 "arguments": {
                     "active": "boolean",
                     "features": {
+                        "browser_binding": {
+                            "enabled": "boolean"
+                        },
                         "customer_update": {
                             "enabled": "boolean"
                         },
@@ -1182,6 +1212,9 @@
                             "cancellation_reason": {
                                 "enabled": "boolean"
                             },
+                            "enabled": "boolean"
+                        },
+                        "subscription_pause": {
                             "enabled": "boolean"
                         },
                         "subscription_update": {
@@ -1205,6 +1238,13 @@
     "billingPortal.sessions": {
         "methods": {
             "create": {
+                "arguments": {
+                    "after_expiration": {
+                        "customer_login": {
+                            "expires_at": "timestamp"
+                        }
+                    }
+                },
                 "httpMethod": "post",
                 "path": "/v1/billing_portal/sessions"
             }
@@ -2227,6 +2267,18 @@
                         "unit_amount": "currency"
                     },
                     "schedule_details": {
+                        "pause_schedules": {
+                            "pause": {
+                                "pause_at": {
+                                    "timestamp": "timestamp"
+                                }
+                            },
+                            "resume": {
+                                "resume_at": {
+                                    "timestamp": "timestamp"
+                                }
+                            }
+                        },
                         "phases": {
                             "add_invoice_items": {
                                 "discountable": "boolean",
@@ -2757,6 +2809,62 @@
                     "amount_to_capture": "currency",
                     "application_fee_amount": "currency",
                     "final_capture": "boolean",
+                    "payment_details": {
+                        "car_rental_data": {
+                            "drop_off": {
+                                "time": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "pickup": {
+                                "time": "timestamp"
+                            },
+                            "total": {
+                                "amount": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        },
+                        "lodging_data": {
+                            "accommodation": {
+                                "daily_rate_amount": "currency",
+                                "smoking_indicator": "boolean"
+                            },
+                            "checkin_at": "timestamp",
+                            "checkout_at": "timestamp",
+                            "fire_safety_act_compliance_indicator": "boolean",
+                            "host": {
+                                "registered_at": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "total": {
+                                "amount": "currency",
+                                "cash_advances": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "prepaid_amount": "currency",
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "transfer_data": {
                         "amount": "currency"
                     }
@@ -2790,6 +2898,62 @@
                         }
                     },
                     "off_session": "boolean",
+                    "payment_details": {
+                        "car_rental_data": {
+                            "drop_off": {
+                                "time": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "pickup": {
+                                "time": "timestamp"
+                            },
+                            "total": {
+                                "amount": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        },
+                        "lodging_data": {
+                            "accommodation": {
+                                "daily_rate_amount": "currency",
+                                "smoking_indicator": "boolean"
+                            },
+                            "checkin_at": "timestamp",
+                            "checkout_at": "timestamp",
+                            "fire_safety_act_compliance_indicator": "boolean",
+                            "host": {
+                                "registered_at": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "total": {
+                                "amount": "currency",
+                                "cash_advances": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "prepaid_amount": "currency",
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "payment_method_data": {
                         "upi": {
                             "mandate_options": {
@@ -2859,6 +3023,9 @@
                                 "end_date": "timestamp"
                             }
                         }
+                    },
+                    "radar_options": {
+                        "is_free_trial": "boolean"
                     },
                     "use_stripe_sdk": "boolean"
                 },
@@ -2897,6 +3064,62 @@
                         }
                     },
                     "off_session": "boolean",
+                    "payment_details": {
+                        "car_rental_data": {
+                            "drop_off": {
+                                "time": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "pickup": {
+                                "time": "timestamp"
+                            },
+                            "total": {
+                                "amount": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        },
+                        "lodging_data": {
+                            "accommodation": {
+                                "daily_rate_amount": "currency",
+                                "smoking_indicator": "boolean"
+                            },
+                            "checkin_at": "timestamp",
+                            "checkout_at": "timestamp",
+                            "fire_safety_act_compliance_indicator": "boolean",
+                            "host": {
+                                "registered_at": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "total": {
+                                "amount": "currency",
+                                "cash_advances": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "prepaid_amount": "currency",
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "payment_method_data": {
                         "upi": {
                             "mandate_options": {
@@ -2966,6 +3189,9 @@
                                 "end_date": "timestamp"
                             }
                         }
+                    },
+                    "radar_options": {
+                        "is_free_trial": "boolean"
                     },
                     "transfer_data": {
                         "amount": "currency"
@@ -3038,6 +3264,62 @@
                     },
                     "application_fee_amount": "currency",
                     "currency": "iso_currency_code_optional",
+                    "payment_details": {
+                        "car_rental_data": {
+                            "drop_off": {
+                                "time": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "pickup": {
+                                "time": "timestamp"
+                            },
+                            "total": {
+                                "amount": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        },
+                        "lodging_data": {
+                            "accommodation": {
+                                "daily_rate_amount": "currency",
+                                "smoking_indicator": "boolean"
+                            },
+                            "checkin_at": "timestamp",
+                            "checkout_at": "timestamp",
+                            "fire_safety_act_compliance_indicator": "boolean",
+                            "host": {
+                                "registered_at": "timestamp"
+                            },
+                            "insurances": {
+                                "amount": "currency"
+                            },
+                            "no_show_indicator": "boolean",
+                            "total": {
+                                "amount": "currency",
+                                "cash_advances": "currency",
+                                "extra_charges": {
+                                    "amount": "currency"
+                                },
+                                "prepaid_amount": "currency",
+                                "tax": {
+                                    "tax_exempt_indicator": "boolean",
+                                    "tax_items": {
+                                        "amount": "currency"
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "payment_method_data": {
                         "upi": {
                             "mandate_options": {
@@ -3987,6 +4269,9 @@
                             }
                         }
                     },
+                    "radar_options": {
+                        "is_free_trial": "boolean"
+                    },
                     "use_stripe_sdk": "boolean"
                 },
                 "httpMethod": "post",
@@ -4064,6 +4349,9 @@
                                 "end_date": "timestamp"
                             }
                         }
+                    },
+                    "radar_options": {
+                        "is_free_trial": "boolean"
                     },
                     "single_use": {
                         "amount": "currency",
@@ -5053,6 +5341,115 @@
             "create": {
                 "httpMethod": "post",
                 "path": "/v1/terminal/connection_tokens"
+            }
+        }
+    },
+    "terminal.deployPlans": {
+        "methods": {
+            "activate": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/deploy_plans/{deploy_plan_id}/activate"
+            },
+            "advance": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/deploy_plans/{deploy_plan_id}/advance"
+            },
+            "create": {
+                "arguments": {
+                    "mandatory_update_configuration": {
+                        "deferred": {
+                            "mandatory_at": "timestamp"
+                        }
+                    }
+                },
+                "httpMethod": "post",
+                "path": "/v1/terminal/deploy_plans"
+            },
+            "list": {
+                "path": "/v1/terminal/deploy_plans"
+            },
+            "pause": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/deploy_plans/{deploy_plan_id}/pause"
+            },
+            "retrieve": {
+                "path": "/v1/terminal/deploy_plans/{deploy_plan_id}"
+            }
+        }
+    },
+    "terminal.deviceAssetVersions": {
+        "methods": {
+            "archive": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_asset_versions/{device_asset_version_id}/archive"
+            },
+            "create": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_asset_versions"
+            },
+            "list": {
+                "path": "/v1/terminal/device_asset_versions"
+            },
+            "retrieve": {
+                "path": "/v1/terminal/device_asset_versions/{device_asset_version_id}"
+            },
+            "unarchive": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_asset_versions/{device_asset_version_id}/unarchive"
+            },
+            "update": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_asset_versions/{device_asset_version_id}"
+            }
+        }
+    },
+    "terminal.deviceAssets": {
+        "methods": {
+            "archive": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_assets/{device_asset_id}/archive"
+            },
+            "create": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_assets"
+            },
+            "list": {
+                "path": "/v1/terminal/device_assets"
+            },
+            "retrieve": {
+                "path": "/v1/terminal/device_assets/{device_asset_id}"
+            },
+            "unarchive": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_assets/{device_asset_id}/unarchive"
+            }
+        }
+    },
+    "terminal.deviceDeployGroups": {
+        "methods": {
+            "create": {
+                "arguments": {
+                    "is_default": "boolean"
+                },
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_deploy_groups"
+            },
+            "delete": {
+                "httpMethod": "delete",
+                "path": "/v1/terminal/device_deploy_groups/{device_deploy_group_id}"
+            },
+            "list": {
+                "arguments": {
+                    "is_default": "boolean"
+                },
+                "path": "/v1/terminal/device_deploy_groups"
+            },
+            "retrieve": {
+                "path": "/v1/terminal/device_deploy_groups/{device_deploy_group_id}"
+            },
+            "update": {
+                "httpMethod": "post",
+                "path": "/v1/terminal/device_deploy_groups/{device_deploy_group_id}"
             }
         }
     },

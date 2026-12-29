@@ -87,6 +87,19 @@ component extends=testbox.system.BaseSpec {
                 var res = typedStripe.accounts.retrieve();
                 expect( res.content.created ).toBe( '2025-01-01T00:00:00.000Z' );
             } );
+
+            it( 'does not convert counts whose description mentions updates', function() {
+                typedHttpService.$( 'exec', {
+                    responseHeader: { 'Content-Type': 'application/json', 'Request-Id': '' },
+                    statuscode: '200 OK',
+                    filecontent:
+                        '{"object":"terminal.deploy_plan","created":1700000000,"current_rollout_stage":{"connected_device_count":12,"started_at":1700000000}}'
+                } );
+                var res = typedStripe.accounts.retrieve();
+                var stage = res.content.current_rollout_stage;
+                expect( stage.connected_device_count ).toBe( 12 );
+                expect( dateCompare( stage.started_at, parserUtils.parseUTCTimestamp( 1700000000 ) ) ).toBe( 0 );
+            } );
         } );
     }
 
