@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
     env:
-      CFFORMAT_VERSION: v0.3.1
+      CFFORMAT_VERSION: v0.5.1
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
