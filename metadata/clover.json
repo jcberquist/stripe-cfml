@@ -564,8 +564,7 @@
         }
     },
     "invoice_rendering_template": {
-        "created": "datetime",
-        "version": "datetime"
+        "created": "datetime"
     },
     "invoiceitem": {
         "amount": "currency",

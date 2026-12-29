@@ -106,6 +106,44 @@ component extends=testbox.system.BaseSpec {
             } );
         } );
 
+        describe( 'An API call with convertToCents enabled', function() {
+            for ( var version in [ 'endive', 'dahlia', 'clover', 'basil', 'acacia', 'legacy' ] ) {
+                it(
+                    title = 'does not convert quantities or usage thresholds (#version#)',
+                    data = { version: version },
+                    body = function( data ) {
+                        var quantityStripe = new stripe( 'fake_key', {
+                            apiVersion: data.version == 'legacy' ? '2024-06-20' : '2026-01-01.#data.version#',
+                            convertToCents: true,
+                            resources: [ 'subscriptions', 'tax.calculations' ]
+                        } );
+                        expect( quantityStripe.getConfig().get( 'major_api_version' ) ).toBe( data.version );
+                        var quantityHttpService = getProperty( quantityStripe, 'httpService' );
+                        prepareMock( quantityHttpService );
+                        quantityHttpService.$( 'exec', {
+                            responseHeader: { 'Content-Type': 'application/json', 'Request-Id': '' },
+                            statuscode: '200 OK',
+                            filecontent: '{}'
+                        } );
+
+                        quantityStripe.tax.calculations.create( {
+                            currency: 'usd',
+                            line_items: [ { amount: 10, quantity: 4 } ]
+                        } );
+                        var body = listToArray( urlDecode( quantityHttpService.$callLog().exec[ 1 ][ 1 ].body ), '&' );
+                        expect( body ).toInclude( 'line_items[0][quantity]=4' );
+                        expect( body ).toInclude( 'line_items[0][amount]=1000' );
+
+                        quantityStripe.subscriptions.update( 'sub_123', {
+                            items: [ { billing_thresholds: { usage_gte: 10 } } ]
+                        } );
+                        body = listToArray( urlDecode( quantityHttpService.$callLog().exec[ 2 ][ 1 ].body ), '&' );
+                        expect( body ).toInclude( 'items[0][billing_thresholds][usage_gte]=10' );
+                    }
+                );
+            }
+        } );
+
         describe( 'The stripe.accounts.retrieve() method', function() {
             afterEach( function() {
                 httpService.$reset();

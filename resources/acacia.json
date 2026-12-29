@@ -1903,9 +1903,6 @@
                             "currency": "iso_currency_code_optional",
                             "end_date": "timestamp",
                             "items": {
-                                "billing_thresholds": {
-                                    "usage_gte": "currency"
-                                },
                                 "price_data": {
                                     "currency": "iso_currency_code",
                                     "unit_amount": "currency"
@@ -1922,9 +1919,6 @@
                         "cancel_at_period_end": "boolean",
                         "cancel_now": "boolean",
                         "items": {
-                            "billing_thresholds": {
-                                "usage_gte": "currency"
-                            },
                             "clear_usage": "boolean",
                             "deleted": "boolean",
                             "price_data": {
@@ -1998,9 +1992,6 @@
                             "currency": "iso_currency_code",
                             "end_date": "timestamp",
                             "items": {
-                                "billing_thresholds": {
-                                    "usage_gte": "currency"
-                                },
                                 "price_data": {
                                     "currency": "iso_currency_code",
                                     "unit_amount": "currency"
@@ -2021,9 +2012,6 @@
                         "cancel_at_period_end": "boolean",
                         "cancel_now": "boolean",
                         "items": {
-                            "billing_thresholds": {
-                                "usage_gte": "currency"
-                            },
                             "clear_usage": "boolean",
                             "deleted": "boolean",
                             "price_data": {
@@ -2036,9 +2024,6 @@
                         "trial_end": "timestamp"
                     },
                     "subscription_items": {
-                        "billing_thresholds": {
-                            "usage_gte": "currency"
-                        },
                         "clear_usage": "boolean",
                         "deleted": "boolean",
                         "price_data": {
@@ -2110,9 +2095,6 @@
                             "currency": "iso_currency_code",
                             "end_date": "timestamp",
                             "items": {
-                                "billing_thresholds": {
-                                    "usage_gte": "currency"
-                                },
                                 "price_data": {
                                     "currency": "iso_currency_code",
                                     "unit_amount": "currency"
@@ -2133,9 +2115,6 @@
                         "cancel_at_period_end": "boolean",
                         "cancel_now": "boolean",
                         "items": {
-                            "billing_thresholds": {
-                                "usage_gte": "currency"
-                            },
                             "clear_usage": "boolean",
                             "deleted": "boolean",
                             "price_data": {
@@ -2148,9 +2127,6 @@
                         "trial_end": "timestamp"
                     },
                     "subscription_items": {
-                        "billing_thresholds": {
-                            "usage_gte": "currency"
-                        },
                         "clear_usage": "boolean",
                         "deleted": "boolean",
                         "price_data": {
@@ -3538,9 +3514,6 @@
         "methods": {
             "create": {
                 "arguments": {
-                    "billing_thresholds": {
-                        "usage_gte": "currency"
-                    },
                     "price_data": {
                         "currency": "iso_currency_code",
                         "unit_amount": "currency"
@@ -3576,9 +3549,6 @@
             },
             "update": {
                 "arguments": {
-                    "billing_thresholds": {
-                        "usage_gte": "currency"
-                    },
                     "off_session": "boolean",
                     "price_data": {
                         "currency": "iso_currency_code",
@@ -3629,9 +3599,6 @@
                         "currency": "iso_currency_code_optional",
                         "end_date": "timestamp",
                         "items": {
-                            "billing_thresholds": {
-                                "usage_gte": "currency"
-                            },
                             "price_data": {
                                 "currency": "iso_currency_code",
                                 "unit_amount": "currency"
@@ -3693,9 +3660,6 @@
                         "currency": "iso_currency_code_optional",
                         "end_date": "timestamp",
                         "items": {
-                            "billing_thresholds": {
-                                "usage_gte": "currency"
-                            },
                             "price_data": {
                                 "currency": "iso_currency_code",
                                 "unit_amount": "currency"
@@ -3742,9 +3706,6 @@
                     "cancel_at_period_end": "boolean",
                     "currency": "iso_currency_code_optional",
                     "items": {
-                        "billing_thresholds": {
-                            "usage_gte": "currency"
-                        },
                         "price_data": {
                             "currency": "iso_currency_code",
                             "unit_amount": "currency"
@@ -3812,9 +3773,6 @@
                     "cancel_at": "timestamp",
                     "cancel_at_period_end": "boolean",
                     "items": {
-                        "billing_thresholds": {
-                            "usage_gte": "currency"
-                        },
                         "clear_usage": "boolean",
                         "deleted": "boolean",
                         "price_data": {
@@ -3850,8 +3808,7 @@
                 "arguments": {
                     "currency": "iso_currency_code",
                     "line_items": {
-                        "amount": "currency",
-                        "quantity": "currency"
+                        "amount": "currency"
                     },
                     "shipping_cost": {
                         "amount": "currency"
@@ -3920,8 +3877,7 @@
                     "flat_amount": "currency",
                     "line_items": {
                         "amount": "currency",
-                        "amount_tax": "currency",
-                        "quantity": "currency"
+                        "amount_tax": "currency"
                     },
                     "shipping_cost": {
                         "amount": "currency",
