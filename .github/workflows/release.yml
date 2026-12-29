@@ -1,0 +1,86 @@
+name: Release
+
+# Pushing a `vX.Y.Z` tag publishes that version to ForgeBox and creates a GitHub release.
+# Requires a `FORGEBOX_TOKEN` repository secret (`box config show endpoints.forgebox.APIToken`).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    name: Verify version
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Check that box.json matches the tag
+        env:
+          TAG: ${{ github.ref_name }}
+          FORGEBOX_TOKEN: ${{ secrets.FORGEBOX_TOKEN }}
+        run: |
+          version="$(jq -r '.version' box.json)"
+          location="$(jq -r '.location' box.json)"
+          status=0
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error file=box.json::box.json version is $version but the tag is $TAG"
+            status=1
+          fi
+          if [ "$location" != "$GITHUB_REPOSITORY#$TAG" ]; then
+            echo "::error file=box.json::box.json location is $location but should be $GITHUB_REPOSITORY#$TAG"
+            status=1
+          fi
+          if [ -z "$FORGEBOX_TOKEN" ]; then
+            echo "::error::The FORGEBOX_TOKEN repository secret is not set"
+            status=1
+          fi
+          exit $status
+
+  tests:
+    name: Tests
+    needs: verify
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    runs-on: ubuntu-latest
+    name: Publish to ForgeBox
+    needs: tests
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 21
+
+      - name: Setup CommandBox
+        uses: Ortus-Solutions/setup-commandbox@v2.0.1
+        with:
+          forgeboxAPIKey: ${{ secrets.FORGEBOX_TOKEN }}
+
+      - name: Publish
+        run: box publish
+
+  release:
+    runs-on: ubuntu-latest
+    name: GitHub Release
+    needs: publish
+    permissions:
+      contents: write
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag
+          fi

@@ -1,38 +1,14 @@
 name: PRs and Branches
 
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**'] # tag pushes are handled by release.yml
+  pull_request:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
     name: Tests
-    strategy:
-      fail-fast: true
-      matrix:
-        cfengine: ["lucee", "adobe", "boxlang"]
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7
-        with:
-          path: stripecfml # checkout as stripecfml because that is how the module installs
-
-      - name: Setup Java JDK
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'zulu'
-          java-version: 21
-
-      - name: Setup CommandBox
-        uses: Ortus-Solutions/setup-commandbox@v2.0.1
-      
-      - name: Install dependencies
-        run: cd stripecfml && box install
-      
-      - name: Start server
-        run: cd stripecfml && box server start serverConfigFile=server-${{ matrix.cfengine }}.json port=45000 --noSaveSettings
-
-      - name: Run TestBox Tests
-        run: cd stripecfml && box testbox run
+    uses: ./.github/workflows/tests.yml
 
   format:
     runs-on: ubuntu-latest
